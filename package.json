@@ -53,6 +53,7 @@
   },
   "homepage": "https://github.com/olliefordandco/react-search-autocomplete#readme",
   "dependencies": {
+    "@component-driven/react-focus-within": "^2.0.2",
     "fuse.js": "^6.4.4",
     "styled-components": "^4.4.1"
   },

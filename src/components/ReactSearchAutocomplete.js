@@ -7,6 +7,7 @@ import SearchInput from './SearchInput'
 import { ThemeProvider } from 'styled-components'
 import { debounce } from '../utils/utils'
 import styled from 'styled-components'
+import {FocusWithin} from "@component-driven/react-focus-within";
 
 export const DEFAULT_INPUT_DEBOUNCE = 200
 export const MAX_RESULTS = 10
@@ -96,30 +97,34 @@ export default function ReactSearchAutocomplete(props) {
 
   return (
     <ThemeProvider theme={theme}>
-      <StyledReactSearchAutocomplete>
-        <SearchInput
-          searchString={searchString}
-          setSearchString={handleSetSearchString}
-          autoFocus={autoFocus}
+      <FocusWithin
           onFocus={handleOnFocus}
           onBlur={handleOnBlur}
-          onClear={onClear}
-          placeholder={placeholder}
-          showIcon={showIcon}
-          showClear={showClear}
-        />
-        <Results
-          results={results}
-          onClick={handleOnClick}
-          onHover={onHover}
-          isFocused={isFocused}
-          setSearchString={setSearchString}
-          showIcon={showIcon}
-          maxResults={maxResults}
-          resultStringKeyName={resultStringKeyName}
-          formatResult={formatResult}
-        />
-      </StyledReactSearchAutocomplete>
+      >
+        <StyledReactSearchAutocomplete>
+          <SearchInput
+              searchString={searchString}
+              setSearchString={handleSetSearchString}
+              autoFocus={autoFocus}
+              onFocus={handleOnFocus}
+              onClear={onClear}
+              placeholder={placeholder}
+              showIcon={showIcon}
+              showClear={showClear}
+          />
+          <Results
+              results={results}
+              onClick={handleOnClick}
+              onHover={onHover}
+              isFocused={isFocused}
+              setSearchString={setSearchString}
+              showIcon={showIcon}
+              maxResults={maxResults}
+              resultStringKeyName={resultStringKeyName}
+              formatResult={formatResult}
+          />
+        </StyledReactSearchAutocomplete>
+      </FocusWithin>
     </ThemeProvider>
   )
 }
